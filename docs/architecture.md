@@ -34,6 +34,7 @@ scores.
 ### CLI / Config
 
 - Parses command-line arguments and configuration files.
+- Preserves clap's exit status for explicit help and version requests (0) and invalid arguments (2) before loading configuration.
 - Selects files, operators, and test runner.
 - Entry point for `run`, `watch`, `list-mutants`, `list-operators`, and `init` subcommands.
 - See the [CLI Reference](cli-reference.md) for the complete command documentation.

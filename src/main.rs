@@ -21,7 +21,7 @@ fn main() -> ExitCode {
         Ok(cli) => cli,
         Err(e) => {
             e.print().expect("failed to print CLI error");
-            return ExitCode::from(exit::CLI_ERROR as u8);
+            return ExitCode::from(e.exit_code() as u8);
         }
     };
 

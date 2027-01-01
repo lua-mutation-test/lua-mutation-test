@@ -37,6 +37,31 @@ fn binary() -> PathBuf {
 }
 
 #[test]
+fn explicit_help_and_version_succeed_on_stdout() {
+    for args in [
+        &["--help"][..],
+        &["run", "--help"],
+        &["help", "watch"],
+        &["--version"],
+    ] {
+        let output = Command::new(binary()).args(args).output().unwrap();
+        assert_eq!(output.status.code(), Some(0), "{args:?}");
+        assert!(!output.stdout.is_empty(), "{args:?}");
+        assert!(output.stderr.is_empty(), "{args:?}");
+    }
+}
+
+#[test]
+fn missing_subcommand_and_invalid_flags_still_exit_2() {
+    for args in [&[][..], &["run", "--bad-flag"]] {
+        let output = Command::new(binary()).args(args).output().unwrap();
+        assert_eq!(output.status.code(), Some(2), "{args:?}");
+        assert!(output.stdout.is_empty(), "{args:?}");
+        assert!(!output.stderr.is_empty(), "{args:?}");
+    }
+}
+
+#[test]
 fn red_baseline_exits_3() {
     let temp = tempfile::tempdir().unwrap();
     copy_dir_all(fixture_path("failing_baseline_project"), temp.path()).unwrap();
