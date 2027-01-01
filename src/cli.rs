@@ -85,7 +85,7 @@ pub struct RunArgs {
     pub report_output: Option<PathBuf>,
 
     /// Number of parallel workers for mutant execution.
-    #[arg(long)]
+    #[arg(long, visible_alias = "parallelism")]
     pub workers: Option<usize>,
 
     /// Only mutate files changed since the given git ref (e.g. --changed-since origin/main).
@@ -120,7 +120,7 @@ pub struct WatchArgs {
     pub debounce: u64,
 
     /// Number of parallel workers for mutant execution.
-    #[arg(long)]
+    #[arg(long, visible_alias = "parallelism")]
     pub workers: Option<usize>,
 
     /// Shard selection for CI matrix fan-out, as `<k>/<n>` (e.g. `2/5`).
@@ -291,6 +291,29 @@ mod tests {
                 assert_eq!(args.changed_since, None);
             }
             _ => panic!("expected run subcommand"),
+        }
+    }
+
+    #[test]
+    fn parallelism_is_a_visible_workers_alias_on_run_and_watch() {
+        for command in ["run", "watch"] {
+            for flag in ["--workers", "--parallelism"] {
+                let cli = Cli::try_parse_from(["lmut", command, "src", flag, "4"]).unwrap();
+                let workers = match cli.command {
+                    Command::Run(args) => args.workers,
+                    Command::Watch(args) => args.workers,
+                    _ => panic!("expected {command}"),
+                };
+                assert_eq!(workers, Some(4));
+            }
+
+            let help = Cli::try_parse_from(["lmut", command, "--help"])
+                .unwrap_err()
+                .to_string();
+            assert!(
+                help.contains("--workers") && help.contains("--parallelism"),
+                "{help}"
+            );
         }
     }
 

@@ -48,11 +48,12 @@ Create a sample configuration file:
 lmut init
 ```
 
-Run mutants in parallel and watch for changes:
+Set the worker count on `run` or `watch` with either `--workers` or
+`--parallelism`. Both override the `parallelism` setting in the config file.
 
 ```bash
 lmut run src --workers 4
-lmut watch src --test-command 'busted'
+lmut watch src --parallelism 4 --test-command 'busted'
 ```
 
 ## Continuous integration

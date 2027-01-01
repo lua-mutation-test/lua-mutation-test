@@ -53,7 +53,7 @@ Works with [lux](https://github.com/nvim-neorocks/lux) and
 - Parse Lua source code using the [tree-sitter-lua](https://github.com/tree-sitter-grammars/tree-sitter-lua) grammar (pulled from crates.io).
 - Generate mutants from Lua source code (arithmetic, relational, logical, literal, unary, and control-flow operators).
 - Run a given Lua test suite against each mutant with process isolation and timeouts.
-- Run mutants in parallel (`--workers`) with an incremental result cache (`.lua-mutation-test/cache/`) that reuses results for unchanged files and reports `cached`/`ran` counts.
+- Run mutants in parallel (`--workers` or `--parallelism`) with an incremental result cache (`.lua-mutation-test/cache/`) that reuses results for unchanged files and reports `cached`/`ran` counts.
 - Watch mode (`lmut watch`) that re-runs affected mutants when source files change.
 - Compute and report mutation scores (summary, per-mutant, JSON, CTRF, and HTML).
 - Static heuristics that detect likely-equivalent mutants (e.g., `x + 0`) before execution.

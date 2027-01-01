@@ -55,8 +55,9 @@ scores.
 - Writes each mutant to a temporary file.
 - Runs the project's test suite in an isolated process.
 - Enforces timeouts and captures exit codes and output.
-- Executes mutants in parallel with a worker pool (`--workers`, else the
-  `parallelism` config value, else available CPUs).
+- Uses the same worker count for `--workers` and its alias `--parallelism`
+  on both `run` and `watch`. Without a flag, the worker pool uses the
+  `parallelism` config value or, if unset, the number of available CPUs.
 - Reuses results from the incremental cache (`.lua-mutation-test/cache/`) for
   mutants whose sources and configuration are unchanged; the summary line
   reports both `cached` and `ran` counts.
