@@ -172,6 +172,7 @@ Create a sample configuration file:
 lmut init
 ```
 
+Run `lmut --help` for usage or `lmut --version` to check the installed version.
 See the [CLI Reference](https://lua-mutation-test.github.io/lua-mutation-test/cli-reference/) for the
 full list of commands and options.
 

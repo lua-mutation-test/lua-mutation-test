@@ -127,6 +127,9 @@ CLI flags override configuration file values.
 
 ## CLI Reference
 
+Use `lmut --version` to check an installation in a script. It prints the
+version to stdout and exits successfully without loading a project.
+
 See the [CLI Reference](cli-reference.md) for the complete list of subcommands,
 options, and exit codes.
 

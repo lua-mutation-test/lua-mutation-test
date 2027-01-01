@@ -210,7 +210,7 @@ log text.
 
 | Code | Name | Meaning |
 |------|------|---------|
-| `0` | Success | All mutants killed (mutation testing completed, nothing survived). |
+| `0` | Success | All mutants killed, or an informational request such as `--help` or `--version` completed successfully. |
 | `1` | Survivors | Mutation testing completed, but one or more mutants survived. Use this for quality-gate decisions. |
 | `2` | CLI/config error | Startup or configuration failure: no test command, no test files discovered, bad config, parse errors, invalid flags, etc. |
 | `3` | Baseline failure | The unmodified test suite failed, so no mutant result would be meaningful. Fix the baseline before trusting any score. |
