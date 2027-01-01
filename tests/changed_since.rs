@@ -222,17 +222,9 @@ fn empty_scope_reports_zero_counts_and_exits_zero() {
         stderr.contains("scoped to 0 file(s) changed since main"),
         "expected empty scope banner, stderr:\n{stderr}"
     );
-    assert!(
-        stdout.contains("Mutation score:"),
-        "expected normal summary line, stdout:\n{stdout}"
-    );
-    assert!(
-        stdout.contains("survived 0"),
-        "expected zero surviving mutants, stdout:\n{stdout}"
-    );
-    assert!(
-        stdout.contains("cached 0, ran 0"),
-        "expected zero cached/ran counts, stdout:\n{stdout}"
+    assert_eq!(
+        stdout.lines().collect::<Vec<_>>(),
+        ["Mutation score: 0.00% (killed 0, survived 0, timed out 0, errored 0, equivalent 0, cached 0, ran 0)"]
     );
 }
 

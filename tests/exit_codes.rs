@@ -160,19 +160,21 @@ fn report_output_dash_writes_json_to_stdout() {
         !stdout.contains("Mutation score:"),
         "stdout must carry only report content, stdout:\n{stdout}"
     );
-    assert!(
-        stderr.contains("Mutation score:"),
-        "summary moves to stderr in `-` mode, stderr:\n{stderr}"
-    );
     let parsed: serde_json::Value =
         serde_json::from_str(&stdout).expect("stdout should be parseable JSON");
     assert!(
         parsed.get("results").is_some(),
         "json report should contain results, stdout:\n{stdout}"
     );
-    assert!(
-        parsed.get("overall").is_some(),
-        "json report should contain overall score, stdout:\n{stdout}"
+    // The stub lets every mutant survive on this uncached run.
+    let count = parsed["results"].as_array().unwrap().len();
+    assert_eq!(parsed["overall"]["survived"], count);
+    assert_eq!(
+        stderr
+            .lines()
+            .filter(|line| line.starts_with("Mutation score:"))
+            .collect::<Vec<_>>(),
+        [format!("Mutation score: 0.00% (killed 0, survived {count}, timed out 0, errored 0, equivalent 0, cached 0, ran {count})")]
     );
     assert!(
         !temp.path().join("-").exists(),

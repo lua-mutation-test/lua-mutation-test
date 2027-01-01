@@ -79,6 +79,7 @@ scores.
 
 - Aggregates results into mutation scores.
 - Generates CLI summaries, JSON, CTRF, HTML, and Stryker (`mutation-testing-report.json`, schema v2) reports.
+- The CLI prints the [stable run summary](cli-reference.md#stable-run-summary) separately from the generated report so that `--report-output -` can reserve stdout for the report.
 - Stryker status mapping: `Killed` → `Killed`, `Survived` → `Survived`, `Timeout` → `Timeout`, `Error` → `RuntimeError`, `Equivalent` → `Ignored`. Locations use 1-based line/column; thresholds default to `{high: 80, low: 60}`.
 
 ## Data flow

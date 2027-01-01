@@ -48,6 +48,18 @@ lmut run [PATH] [OPTIONS]
 | `--workers <N>` | Number of parallel workers for mutant execution. |
 | `--shard <K/N>` | Run only shard `K` of `N` (e.g. `--shard 2/5`). Partitions the mutant inventory deterministically by mutant count. |
 
+#### Stable run summary
+
+The full `lmut run` summary is machine-readable. Changes to the following
+format, including the two decimal places and field order, are breaking changes:
+
+```text
+Mutation score: {:.2}% (killed {}, survived {}, timed out {}, errored {}, equivalent {}, cached {}, ran {})
+```
+
+Each `{}` is an integer count. The shorter `Mutation score:` line inside a
+generated report is separate from this contract.
+
 #### Report to stdout
 
 `--report-output -` writes the selected `--report-format` to stdout instead of
