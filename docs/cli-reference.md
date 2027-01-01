@@ -41,11 +41,10 @@ lmut run [PATH] [OPTIONS]
 |--------|-------------|
 | `--test-command <COMMAND>` | Custom shell command used to run tests. |
 | `--timeout <SECONDS>` | Timeout in seconds for each mutant test run. |
-| `--workers <N>` | Number of parallel workers for mutant execution. Overrides the `parallelism` config value. Defaults to the number of available CPUs. |
+| `--workers <N>`, `--parallelism <N>` | Number of parallel workers for mutant execution. Overrides the `parallelism` config value. Defaults to the number of available CPUs. |
 | `--changed-since <git-ref>` | Only mutate source files changed since the given git ref (e.g. `origin/main`). See [Changed-files mode](#changed-files-mode) below. |
 | `--report-format <FORMAT>` | Report format: `summary`, `per-mutant`, `json`, `ctrf`, `html`, `stryker`. |
 | `--report-output <PATH>` | Write the generated report to this path. Use `-` to write to stdout (Unix convention). |
-| `--workers <N>` | Number of parallel workers for mutant execution. |
 | `--shard <K/N>` | Run only shard `K` of `N` (e.g. `--shard 2/5`). Partitions the mutant inventory deterministically by mutant count. |
 
 #### Report to stdout
@@ -162,7 +161,7 @@ lmut watch <PATH> [OPTIONS]
 | `--test-command <COMMAND>` | Custom shell command used to run tests. |
 | `--timeout <SECONDS>` | Timeout in seconds for each mutant test run. |
 | `--debounce <MS>` | Debounce duration in milliseconds before re-running after a file change. Defaults to `500`. |
-| `--workers <N>` | Number of parallel workers for mutant execution. Overrides the `parallelism` config value. Defaults to the number of available CPUs. |
+| `--workers <N>`, `--parallelism <N>` | Number of parallel workers for mutant execution. Overrides the `parallelism` config value. Defaults to the number of available CPUs. |
 
 #### Examples
 
@@ -233,7 +232,7 @@ includes, excludes, and test-runner settings.
 | `difficulty` | string | `"very_easy"`, `"easy"`, `"normal"`, `"medium"`, `"hard"`, `"very_hard"`. Controls the per-operator-per-item mutant cap. Default is `"very_hard"`. |
 | `operators.include` | list of strings | Only run these operator ids. |
 | `operators.exclude` | list of strings | Skip these operator ids. |
-| `parallelism` | integer | Number of parallel workers for mutant execution. The `--workers` CLI flag takes precedence when both are set. |
+| `parallelism` | integer | Number of parallel workers for mutant execution. Either `--workers` or `--parallelism` on the CLI takes precedence. |
 | `output` | list of strings | Report output formats. |
 
 #### Difficulty levels
